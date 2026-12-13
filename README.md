@@ -4,6 +4,24 @@ A production coordinator has promised top billing to one performer, consecutive 
 
 [Single-file GenLayer contract](contracts/credit_order.py) · [GenLayer Studio](https://studio.genlayer.com/) · [Test suite](tests/test_credit_order.py)
 
+## Verified Studionet deployment
+
+[Open the contract in GenLayer Explorer](https://explorer-studio.genlayer.com/address/0x35665651B22CFdCa4f4056D81E60e96Ae090D15E) · [Deployment transaction](https://explorer-studio.genlayer.com/tx/0x4f4ddddc8f7871b596fc4418490d081f51a77b0dd3e9120d4dda4a491913055a)
+
+On **December 13, 2026**, the deployment and both registrations reached `FINALIZED` with `SUCCESS` in normal consensus mode on chain 61999. The deployed source matches [credit_order.py](https://github.com/Perf89/credit-order/blob/547e868b280612b536e9027c2155e3468bb61107/contracts/credit_order.py).
+
+| Operation | Result | Plan ID |
+| --- | --- | --- |
+| [Three clauses](https://explorer-studio.genlayer.com/tx/0xdbc0b732288e8ec8516abab3d3d7e06a02aba712fa0a2dd6030066e2cfbcb6b1) | One valid order | `29283eec40aea0f5f38dc45fe91230a95064d86b6ce704d50d253adec26f9ac1` |
+| [Four clauses](https://explorer-studio.genlayer.com/tx/0xa7c4e7004651f72206ab6bed826bed81aaeed3e258a6563ed73af8b296870bb4) | Four-clause conflict | `29d933edbd1850070eb96805e24e854c75aa1b9b240e5bd2b0f8f1c8997a044e` |
+
+Twelve finalized reads verified both plan lookups, the two receipts, all four Case A checks and all four Case B witnesses. To replay without writing, use the IDs above with `get_plan` and `check_order`. In Case B, each witness failed exactly its omitted clause.
+
+~~~text
+Address   0x35665651B22CFdCa4f4056D81E60e96Ae090D15E
+SHA-256   2dd518f103b66e9f037aa6838a97e3515e2282be7e1c5773cf7bf7ae978d5507
+~~~
+
 ## Studio walkthrough
 
 Deploy the Python file with the first-line runner comment and **no constructor arguments**. Use the fictional aliases below. The strings are public and are stored in the receipt. Keep private negotiations and real agreements out of the inputs.
@@ -84,4 +102,4 @@ GENVM_VERSION=v0.2.16 genvm-lint check contracts/credit_order.py
 python -m pytest -q
 ~~~
 
-The 29 cases use controlled model outputs in the [GenLayer simulator](https://docs.genlayer.com/developers/intelligent-contracts/testing). They cover all six operators, the maximum roster, conflicting interpretations, malformed output, and every sequence of the four-name demo. Five validator callbacks accept equivalent symmetric operands and reject a reversal. GLSim 0.29.2 keeps its old Python proxy after a rejected proposal, so the rollback assertion reads the restored storage root directly. The fixture defers temporary file cleanup on Windows. Live model interpretation and network finality require a Studio run.
+The 29 cases use controlled model outputs in the [GenLayer simulator](https://docs.genlayer.com/developers/intelligent-contracts/testing). They cover all six operators, the maximum roster, conflicting interpretations, malformed output, and every sequence of the four-name demo. Five validator callbacks accept equivalent symmetric operands and reject a reversal. GLSim 0.29.2 keeps its old Python proxy after a rejected proposal, so the rollback assertion reads the restored storage root directly. The fixture defers temporary file cleanup on Windows. The separate live Studio run above used network validators and their own models.
